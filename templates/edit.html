@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Editar Juego</title>
+</head>
+<body>
+    <h1>Editar {{ juego.nombre }}</h1>
+    <form method="post">
+        <label>Nombre:</label><br>
+        <input type="text" name="nombre" value="{{ juego.nombre }}" required><br>
+        <label>Género:</label><br>
+        <input type="text" name="genero" value="{{ juego.genero }}"><br>
+        <label>Plataforma:</label><br>
+        <input type="text" name="plataforma" value="{{ juego.plataforma }}"><br>
+        <label>Año:</label><br>
+        <input type="number" name="anio" value="{{ juego.anio }}"><br>
+        <button type="submit">Guardar cambios</button>
+    </form>
+    <a href="{{ url_for('detalle_juego', id=juego.id) }}">Volver</a>
+</body>
+</html>

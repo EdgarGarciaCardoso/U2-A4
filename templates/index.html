@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lista de Juegos</title>
+</head>
+<body>
+    <h1>Juegos disponibles</h1>
+    <a href="{{ url_for('nuevo_juego') }}"> Agregar nuevo juego</a>
+    <ul>
+        {% for juego in juegos %}
+            <li>
+                <a href="{{ url_for('detalle_juego', id=juego.id) }}">
+                    {{ juego.nombre }} ({{ juego.plataforma }})
+                </a>
+                <form action="{{ url_for('eliminar_juego', id=juego.id) }}" method="post" style="display:inline;">
+                    <button type="submit">Eliminar</button>
+                </form>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
